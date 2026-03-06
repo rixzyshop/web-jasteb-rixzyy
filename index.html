@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Rixzy Jasteb VIP</title>
+
+<style>
+
+body{
+background:black;
+color:white;
+font-family:sans-serif;
+text-align:center;
+}
+
+.rainbow{
+font-weight:bold;
+font-size:30px;
+background:linear-gradient(90deg,red,orange,yellow,green,cyan,blue,purple);
+background-size:400%;
+-webkit-background-clip:text;
+color:transparent;
+animation:rainbow 6s linear infinite;
+}
+
+@keyframes rainbow{
+0%{background-position:0%}
+100%{background-position:400%}
+}
+
+.foto{
+width:140px;
+height:140px;
+border-radius:50%;
+animation:float 3s infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(-10px)}
+100%{transform:translateY(0)}
+}
+
+.card{
+background:#111;
+margin:10px auto;
+padding:15px;
+width:280px;
+border-radius:10px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.info{
+text-align:left;
+}
+
+.desc{
+font-size:12px;
+color:gray;
+}
+
+button{
+background:cyan;
+border:none;
+padding:8px 15px;
+border-radius:6px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.popup{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.8);
+justify-content:center;
+align-items:center;
+}
+
+.popupbox{
+background:#111;
+padding:20px;
+border-radius:10px;
+text-align:center;
+position:relative;
+}
+
+.close{
+position:absolute;
+top:10px;
+right:10px;
+background:red;
+color:white;
+border:none;
+padding:5px 10px;
+border-radius:6px;
+cursor:pointer;
+}
+
+#formorder{
+display:none;
+margin-top:10px;
+}
+
+input,textarea{
+padding:8px;
+border-radius:5px;
+border:none;
+width:220px;
+margin-top:5px;
+}
+
+textarea{
+height:60px;
+}
+
+</style>
+
+</head>
+<body>
+
+<h2 class="rainbow">© Rixzyhandsome</h2>
+
+<img class="foto" src="https://files.catbox.moe/5emlyj.jpg">
+
+<h1 class="rainbow">RIXZY JASTEB VIP</h1>
+
+<div id="produk"></div>
+
+<div class="popup" id="popup">
+
+<div class="popupbox">
+
+<button class="close" onclick="tutup()">X</button>
+
+<h3>SCAN QRIS</h3>
+
+<img width="220" src="https://files.catbox.moe/zx9flh.jpg">
+
+<br><br>
+
+<b>DANA : 083865043054</b><br>
+<span style="color:gray">Atas Nama : Ebah</span>
+
+<br><br>
+
+<button onclick="sudah()">SUDAH TRANSFER</button>
+
+<div id="formorder">
+
+<p>Bukti Transfer</p>
+<input type="file" id="bukti">
+
+<p>Harga</p>
+<input id="harga" placeholder="Contoh: 10K">
+
+<p>Jasteb (RESS)</p>
+<input id="ress" placeholder="Contoh: 300 RESS">
+
+<p>Description untuk Admin</p>
+<textarea id="desc" placeholder="Isi pesan untuk admin"></textarea>
+
+<p>Nomor WA Pembeli</p>
+<input id="wa" placeholder="08xxxxxxxx">
+
+<br><br>
+
+<button onclick="kirim()">Kirim Order</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let data=[
+{harga:"500P",ress:"15 RESS"},
+{harga:"1K",ress:"40 RESS"},
+{harga:"2K",ress:"75 RESS"},
+{harga:"3K",ress:"100 RESS"},
+{harga:"4K",ress:"150 RESS"},
+{harga:"5K",ress:"200 RESS"},
+{harga:"10K",ress:"300 RESS"},
+{harga:"20K",ress:"400 RESS"},
+{harga:"30K",ress:"500 RESS"},
+{harga:"40K",ress:"600 RESS"},
+{harga:"50K",ress:"850 RESS"}
+]
+
+let produk=document.getElementById("produk")
+
+data.forEach(p=>{
+produk.innerHTML+=`
+<div class="card">
+<div class="info">
+<b>${p.harga}</b>
+<div class="desc">${p.ress}</div>
+</div>
+<button onclick="beli()">BELI</button>
+</div>
+`
+})
+
+function beli(){
+document.getElementById("popup").style.display="flex"
+}
+
+function tutup(){
+document.getElementById("popup").style.display="none"
+}
+
+function sudah(){
+document.getElementById("formorder").style.display="block"
+}
+
+function kirim(){
+
+let file=document.getElementById("bukti").files[0]
+let harga=document.getElementById("harga").value
+let ress=document.getElementById("ress").value
+let desc=document.getElementById("desc").value
+let wa=document.getElementById("wa").value
+
+let token="8668857339:AAEgvft5EbxlGC-aqKZCuEyzTj_Tr4Oi3Hc"
+let chat="7294539625"
+
+let form=new FormData()
+
+form.append("chat_id",chat)
+form.append("photo",file)
+form.append("caption",
+"ORDER JASTEB\n\n"+
+"Harga : "+harga+
+"\nJasteb : "+ress+
+"\nDescription : "+desc+
+"\nWA Buyer : "+wa)
+
+fetch("https://api.telegram.org/bot"+token+"/sendPhoto",{
+method:"POST",
+body:form
+})
+
+alert(` Yeyy berhasil!!! 
+TUNGGU ADMIN PROSES YA TUNGGU 30MENITAN BIAR SEMUA MASUK, KALO GAK MASUK HUBUNGI ADMIN 0881023005456 , "CARA CEK RESS!!!! MASUK KE APK GMAIL PENCET TITIK TIGA DI POJOK ATAS KIRI LALU PENCET SPAM NAH DI SITU" `)
+
+}
+
+</script>
+
+</body>
+  </html>
